@@ -1,0 +1,10 @@
+{
+  "module": {
+    "name": "contacts_service",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "tablet"
+    ]
+  }
+}

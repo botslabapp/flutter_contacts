@@ -1,0 +1,11 @@
+{
+  "name": "contacts_service",
+  "version": "1.0.0",
+  "description": "HarmonyOS implementation of contacts_service.",
+  "main": "index.ets",
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@ohos/flutter_ohos": "file:./har/flutter.har"
+  }
+}
