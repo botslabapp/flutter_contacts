@@ -213,12 +213,7 @@ export default class ContactsServicePlugin implements FlutterPlugin, MethodCallH
       return;
     }
     try {
-      const systemContact: contact.Contact = this.toSystemContact(args);
-      const identifier: string = this.argString(args, 'identifier');
-      if (identifier.length > 0) {
-        systemContact.id = parseInt(identifier);
-      }
-      await contact.updateContact(this.context, systemContact);
+      await contact.updateContact(this.context, this.toSystemContact(args));
       result.success(null);
     } catch (e) {
       result.error('update_failed', 'Failed to update the contact, make sure it has a valid identifier', null);
@@ -370,7 +365,9 @@ export default class ContactsServicePlugin implements FlutterPlugin, MethodCallH
     const givenName: string = this.argString(args, 'givenName');
     const familyName: string = this.argString(args, 'familyName');
     const displayName: string = this.argString(args, 'displayName');
+    const identifier: string = this.argString(args, 'identifier');
     const systemContact: contact.Contact = {
+      id: identifier.length > 0 ? parseInt(identifier) : undefined,
       name: {
         givenName: givenName,
         familyName: familyName,
